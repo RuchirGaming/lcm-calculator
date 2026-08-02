@@ -1,0 +1,111 @@
+<!--programmed by ruchir-->
+<!doctype html>
+<html>
+    <head>
+        <title>LCM Calculator</title>
+        <meta charset="utf-8">
+    </head>
+    <body>
+    <div id="ask">
+        <center>
+            <h1>LCM Calculator</h1><hr><br>
+            <h2 id="nte">Enter how many numbers you want to find LCM of (1-100)</h2><br>
+            <input type="number" id="userinput" placeholder="e.g. 3" required><br><br>
+            <button id="submit">Submit</button>
+        </center>
+    </div>
+    <div id="results">
+        <center>
+            <h1>Results</h1><br>
+            <h2 id="result1"></h2><br>
+            <button onclick="location.reload();">Restart</button>
+        </center>
+    </div>
+    <script>
+        let numbers = []; 
+        let count = 0;
+        let amntonums = 0;
+        let check = false;
+        const res = document.getElementById("results"); res.style.display = "none";
+        const ask = document.getElementById("ask");
+        const sub = document.getElementById("submit");
+        const user_input = document.getElementById("userinput");
+        const numtoenter = document.getElementById("nte");
+        const result1 = document.getElementById("result1");
+        function gcd(a, b) {
+            return b == 0 ? a : gcd(b, a % b);
+        }
+        function lcm(a, b) {
+            return (a * b) / gcd(a, b);
+        }
+        user_input.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+            let val = parseInt(user_input.value);
+            if (!check) {
+                if (isNaN(val) || val <= 0 || val > 100) {
+                    alert("Please enter a valid number between 1 and 100!");
+                    return;
+                }
+                amntonums = val;
+                check = true;
+                user_input.value = "";
+                numtoenter.innerHTML = `Enter number 1: `;
+                return;
+            }
+            if (isNaN(val)) {
+                alert("Please enter a valid number!");
+                return;
+            }
+            numbers.push(val);
+            count++;
+            user_input.value = "";
+            if (count < amntonums) {
+                numtoenter.innerHTML = `Enter number ${count + 1}: `;
+            } 
+            else {
+                ask.style.display = "none";
+                res.style.display = "block";
+                let currentLcm = numbers[0];
+                for (let i = 1; i < numbers.length; i++) {
+                    currentLcm = lcm(currentLcm, numbers[i]);
+                }
+                result1.innerHTML = `The LCM of [${numbers.join(", ")}] is: <strong>${currentLcm}</strong>`;
+            }
+        }});
+            sub.addEventListener("click", () => {
+            let val = parseInt(user_input.value);
+            if (!check) {
+                if (isNaN(val) || val <= 0 || val > 100) {
+                    alert("Please enter a valid number between 1 and 100!");
+                    return;
+                }
+                amntonums = val;
+                check = true;
+                user_input.value = "";
+                numtoenter.innerHTML = `Enter number 1: `;
+                return;
+            }
+            if (isNaN(val)) {
+                alert("Please enter a valid number!");
+                return;
+            }
+            numbers.push(val);
+            count++;
+            user_input.value = "";
+            if (count < amntonums) {
+                numtoenter.innerHTML = `Enter number ${count + 1}: `;
+            } 
+            else {
+                ask.style.display = "none";
+                res.style.display = "block";
+                let currentLcm = numbers[0];
+                for (let i = 1; i < numbers.length; i++) {
+                    currentLcm = lcm(currentLcm, numbers[i]);
+                }
+                result1.innerHTML = `The LCM of [${numbers.join(", ")}] is: <strong>${currentLcm}</strong>`;
+            }
+        });
+    </script>
+    </body>
+</html>
