@@ -1,4 +1,3 @@
-<!--programmed by ruchir-->
 <!doctype html>
 <html>
     <head>
@@ -26,7 +25,8 @@
         let count = 0;
         let amntonums = 0;
         let check = false;
-        const res = document.getElementById("results"); res.style.display = "none";
+        const res = document.getElementById("results"); 
+        res.style.display = "none";
         const ask = document.getElementById("ask");
         const sub = document.getElementById("submit");
         const user_input = document.getElementById("userinput");
@@ -73,6 +73,7 @@
                 result1.innerHTML = `The LCM of [${numbers.join(", ")}] is: <strong>${currentLcm}</strong>`;
             }
         }});
+
             sub.addEventListener("click", () => {
             let val = parseInt(user_input.value);
             if (!check) {
@@ -103,7 +104,7 @@
                 for (let i = 1; i < numbers.length; i++) {
                     currentLcm = lcm(currentLcm, numbers[i]);
                 }
-                result1.innerHTML = `The LCM of [${numbers.join(", ")}] is: <strong>${currentLcm}</strong>`;
+                result1.innerHTML = `The LCM of [${numbers.join(", ")}] is: <br><br><b>${currentLcm}</b>`;
             }
         });
     </script>
